@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dn3c4ms7eakhb"]
+
+[ext_resource type="Script" uid="uid://6wmw0wjudr4i" path="res://scripts/xr/player/remote_player.gd" id="1_my1ri"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vxd6c"]
+
+[node name="RemotePlayer" type="Node3D"]
+script = ExtResource("1_my1ri")
+
+[node name="PlayerBody" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_vxd6c")

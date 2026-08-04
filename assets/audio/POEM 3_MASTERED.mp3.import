@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dv26axwebb5jw"
+path="res://.godot/imported/POEM 3_MASTERED.mp3-d131d62ad7b89d88c88389e8639d34bb.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/POEM 3_MASTERED.mp3"
+dest_files=["res://.godot/imported/POEM 3_MASTERED.mp3-d131d62ad7b89d88c88389e8639d34bb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

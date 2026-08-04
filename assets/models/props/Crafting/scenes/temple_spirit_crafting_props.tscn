@@ -1,0 +1,75 @@
+[gd_scene load_steps=4 format=3 uid="uid://cltatqd8hnmhd"]
+
+[ext_resource type="PackedScene" uid="uid://b1o4484vdmdqw" path="res://assets/models/props/Crafting/model/TempleSpirit_CraftingProps.glb" id="1_yykpp"]
+[ext_resource type="Script" uid="uid://cnya677uk17mv" path="res://scripts/avatars/temple_spirit/temple_spirit_crafting_props.gd" id="2_0h3c1"]
+[ext_resource type="AnimationLibrary" uid="uid://bk6lnq5gyjyu5" path="res://assets/models/props/Crafting/animations/crafting_animLib.res" id="2_n4q6d"]
+
+[node name="TempleSpirit_CraftingProps" instance=ExtResource("1_yykpp")]
+script = ExtResource("2_0h3c1")
+
+[node name="AxePendant_EXPORT" parent="Props_GLB_Root" index="0"]
+transform = Transform3D(0.99999917, 0, 0, 0, 0.99999917, 0, 0, 0, 0.9999991, 0.20906866, 0.28514984, 0.320751)
+
+[node name="Drill_Tip_EXPORT" parent="Props_GLB_Root" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="LeftCord_001" parent="Props_GLB_Root/Drill_Tip_EXPORT" index="5"]
+visible = false
+
+[node name="RightCord_001" parent="Props_GLB_Root/Drill_Tip_EXPORT" index="6"]
+transform = Transform3D(-0.00039548526, -0.9999992, 0.001175729, -0.9983267, 0.00032684472, -0.057818744, -0.057818342, 0.0011966294, 0.9983255, -0.10208787, 0.30573604, 0.05082236)
+visible = false
+
+[node name="Spindle_001" parent="Props_GLB_Root/Drill_Tip_EXPORT" index="7"]
+transform = Transform3D(0.4220786, 0, 0.9065592, 0, 1, 0, -0.9065592, 0, 0.4220786, 0, 0.2713794, 0)
+
+[node name="SpiralCord_001" parent="Props_GLB_Root/Drill_Tip_EXPORT" index="8"]
+transform = Transform3D(0.4220786, 0, 0.9065592, 0, 1, 0, -0.9065592, 0, 0.4220786, 0, 0.5494527, 0)
+
+[node name="Whorl_001" parent="Props_GLB_Root/Drill_Tip_EXPORT" index="9"]
+transform = Transform3D(0.4220786, 0, 0.9065592, 0, 1, 0, -0.9065592, 0, 0.4220786, 0, 0.27137977, 0)
+
+[node name="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_AxePendant" type="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_Bar" type="AnimationPlayer" parent="." index="3"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_DrillTip" type="AnimationPlayer" parent="." index="4"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_FloorDrillLoc" type="AnimationPlayer" parent="." index="5"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_DrillStoneBase" type="AnimationPlayer" parent="." index="6"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_Spindle" type="AnimationPlayer" parent="." index="7"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_SpiralCord" type="AnimationPlayer" parent="." index="8"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}
+
+[node name="AnimationPlayer_Whorl" type="AnimationPlayer" parent="." index="9"]
+libraries = {
+&"crafting_animLib": ExtResource("2_n4q6d")
+}

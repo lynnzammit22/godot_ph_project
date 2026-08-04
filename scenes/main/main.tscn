@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://vmu1ob6v71o6"]
+
+[ext_resource type="Script" uid="uid://d136ucyj8da67" path="res://scripts/main/main.gd" id="1_6q06x"]
+[ext_resource type="PackedScene" uid="uid://b0q1ws5et3ajc" path="res://scenes/xr/ui/viewport_2d_in_3d_fixed.tscn" id="2_ow5a4"]
+[ext_resource type="PackedScene" uid="uid://ccl0m1j5s88lk" path="res://scenes/menus/menu.tscn" id="3_hujxm"]
+[ext_resource type="PackedScene" uid="uid://dl5luc6m8r2an" path="res://scenes/xr/player/menu_xr_player_new.tscn" id="5_6q06x"]
+[ext_resource type="PackedScene" uid="uid://djtnoupgc837l" path="res://scenes/main/game.tscn" id="5_b1x3f"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_6q06x")
+use_vr_menu = true
+vr_join_ip = "192.168.1.17"
+
+[node name="MenuXR" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.168, 1.597, 2)
+
+[node name="VRMenu" parent="MenuXR" instance=ExtResource("2_ow5a4")]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, -0.5976931, -1.5)
+screen_size = Vector2(1280, 768)
+scene = ExtResource("3_hujxm")
+viewport_size = Vector2(1280, 768)
+unshaded = true
+scene_properties_keys = PackedStringArray("menu.gd", "is_vr_menu")
+is_vr_menu = false
+
+[node name="menu_xr_playerNEW" parent="." instance=ExtResource("5_6q06x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.635)
+
+[node name="Game" parent="." instance=ExtResource("5_b1x3f")]
+orient_room_to_headset_on_start = false
+
+[node name="PCMenu" parent="." instance=ExtResource("3_hujxm")]

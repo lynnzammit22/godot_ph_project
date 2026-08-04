@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b6oovj2ubtelk"
+path="res://.godot/imported/Ghadni Hajja_FNAL1_MASTERED.wav-b41b3b29e0ded8b8e80fc7f188caf643.sample"
+
+[deps]
+
+source_file="res://assets/audio/Ghadni Hajja_FNAL1_MASTERED.wav"
+dest_files=["res://.godot/imported/Ghadni Hajja_FNAL1_MASTERED.wav-b41b3b29e0ded8b8e80fc7f188caf643.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

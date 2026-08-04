@@ -1,0 +1,32 @@
+[gd_resource type="ArrayMesh" load_steps=2 format=4 uid="uid://cwemdjhrsyqbg"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ahiwy"]
+_surfaces = [{
+"aabb": AABB(-2, 0, -1, 4, 1e-05, 2),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"name": "Stones1",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAQAAAAAAAAIC/AAAAQAAAAAAAAIA/AAAAwAAAAAAAAIA/AAAAwAAAAAAAAIC/")
+}]
+blend_shape_mode = 0
+
+[resource]
+resource_name = "Plane_014"
+_surfaces = [{
+"aabb": AABB(-2, 0, -1, 4, 1e-05, 2),
+"attribute_data": PackedByteArray("AQAAPwAAgD8AAIAzAACAP6OFiLIAAAAA////PgAAAAA="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"name": "Stones1",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAQAAAAAAAAIC/AAAAQAAAAAAAAIA/AAAAwAAAAAAAAIA/AAAAwAAAAAAAAIC//3//////////f/////////9//////////3////////8=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ahiwy")

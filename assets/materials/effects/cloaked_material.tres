@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://w5u8hbfm3b5t"]
+
+[ext_resource type="Shader" uid="uid://cmaq32itayy6" path="res://assets/shaders/effects/cloaked_shader.tres" id="1_5vuqs"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5vuqs")
+shader_parameter/FloatParameter2 = 3.0
+shader_parameter/opacity = 1.0
+shader_parameter/ColorParameter = Color(0, 1, 0.011764706, 1)
+shader_parameter/FloatParameter = 5.0

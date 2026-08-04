@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://ctsvd1neq73e5"]
+
+[ext_resource type="Script" uid="uid://d16dae3s3mqua" path="res://scripts/xr/interactions/grabable_orb.gd" id="1_cj13e"]
+[ext_resource type="Shader" uid="uid://pj007ld1ekr1" path="res://assets/shaders/effects/orbshaderfinal.gdshader" id="2_6ubjc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7xnuu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qbgyn"]
+render_priority = 1
+shader = ExtResource("2_6ubjc")
+shader_parameter/orb_color = Color(0, 1, 0, 1)
+shader_parameter/core_size = 0.2
+shader_parameter/glow_falloff = 2.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_wla78"]
+material = SubResource("ShaderMaterial_qbgyn")
+
+[node name="Grabable Orb" type="RigidBody3D"]
+top_level = true
+collision_layer = 524293
+collision_mask = 65541
+script = ExtResource("1_cj13e")
+metadata/_custom_type_script = "uid://bfrlpbsqg5lqr"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, -0.0031764507, 0)
+shape = SubResource("SphereShape3D_7xnuu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+mesh = SubResource("SphereMesh_wla78")
+skeleton = NodePath("")

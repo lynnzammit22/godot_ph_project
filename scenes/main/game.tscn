@@ -1,0 +1,265 @@
+[gd_scene load_steps=36 format=3 uid="uid://djtnoupgc837l"]
+
+[ext_resource type="Script" uid="uid://dh3o17nqogfsm" path="res://scripts/main/game.gd" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://4tgyery50iv3" path="res://scripts/xr/effects/roomfadein.gd" id="2_ktwa8"]
+[ext_resource type="ArrayMesh" uid="uid://d27bup6ripsbi" path="res://assets/materials/environment/temple/Temple_Floor_Stones_02.tres" id="3_157ky"]
+[ext_resource type="Script" uid="uid://dgvh2p4lr6rk3" path="res://scripts/xr/effects/bubble.gd" id="3_kb4no"]
+[ext_resource type="Shader" uid="uid://drcpj3v0bd8ry" path="res://assets/shaders/environment/skyshader.gdshader" id="4_cgagh"]
+[ext_resource type="AudioStream" uid="uid://datceyccx1e5q" path="res://assets/audio/spirit_song_intro_Selection.mp3" id="4_gf1f2"]
+[ext_resource type="PackedScene" uid="uid://c6kp1vkhy7vw4" path="res://scenes/main/my_experience.tscn" id="4_gsayk"]
+[ext_resource type="Shader" uid="uid://bd11m7p1d2tne" path="res://assets/shaders/effects/room_fade.gdshader.gdshader" id="4_y58yt"]
+[ext_resource type="ArrayMesh" uid="uid://cwemdjhrsyqbg" path="res://assets/materials/environment/temple/Temple_Floor_SM.tres" id="5_5j5yt"]
+[ext_resource type="PackedScene" uid="uid://dyrc2nc4521qj" path="res://assets/models/avatars/temple_spirit/scenes/temple_spirit_paula_mocap3.tscn" id="6_kb4no"]
+[ext_resource type="AudioStream" uid="uid://b6oovj2ubtelk" path="res://assets/audio/Ghadni Hajja_FNAL1_MASTERED.wav" id="7_cgagh"]
+[ext_resource type="PackedScene" uid="uid://di0pllcsmb45" path="res://assets/models/environment/temple/TempleRoom.glb" id="9_kb4no"]
+[ext_resource type="PackedScene" uid="uid://cltatqd8hnmhd" path="res://assets/models/props/Crafting/scenes/temple_spirit_crafting_props.tscn" id="13_5j5yt"]
+[ext_resource type="PackedScene" uid="uid://dd0d5uy2nqq1k" path="res://assets/models/avatars/bird/scenes/bird_scene.tscn" id="13_cgagh"]
+[ext_resource type="Script" uid="uid://letnadxrhygi" path="res://scripts/avatars/bird/bird_controller.gd" id="14_4b4yl"]
+[ext_resource type="Script" uid="uid://dkod6xsce6hx8" path="res://scripts/performance/performance_timeline.gd" id="15_4b4yl"]
+[ext_resource type="Script" uid="uid://5nckkxnrtyit" path="res://scripts/performance/performance_audio_controller.gd" id="16_c8nfc"]
+[ext_resource type="AudioStream" uid="uid://cak0mblxsgoi3" path="res://assets/audio/GHADNI_HAJJA_ANNOUNCEMENT_MASTERED.wav" id="17_mg4hm"]
+[ext_resource type="AudioStream" uid="uid://da4bqeu55bqxx" path="res://assets/audio/humming_and_spirit_song.mp3" id="19_4b4yl"]
+[ext_resource type="AudioStream" uid="uid://dv26axwebb5jw" path="res://assets/audio/POEM 3_MASTERED.mp3" id="20_4b4yl"]
+[ext_resource type="AudioStream" uid="uid://djnnjy1fo5jr5" path="res://assets/audio/Blue_Rock_Thrush_Bird_Sound.mp3" id="20_d8gmq"]
+[ext_resource type="AudioStream" uid="uid://bwts0hdfoof7o" path="res://assets/audio/hard_ambience3_MOD.mp3" id="21_0u50o"]
+[ext_resource type="AudioStream" uid="uid://dn5h61dai64qe" path="res://assets/audio/The Migrant Bird_SHORT.mp3" id="22_swbjq"]
+
+[sub_resource type="Environment" id="Environment_qbgyn"]
+background_mode = 1
+background_color = Color(0, 0, 0, 0)
+background_energy_multiplier = 0.2
+ambient_light_source = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_c8nfc"]
+radius = 9.474
+height = 16.384
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxcik"]
+render_priority = 0
+shader = ExtResource("4_cgagh")
+shader_parameter/sky_color = Color(0.01, 0.02, 0.08, 1)
+shader_parameter/fade = 1.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c8nfc"]
+resource_local_to_scene = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxcik"]
+size = Vector3(50, 1, 50)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_obhq2"]
+render_priority = 0
+shader = ExtResource("4_y58yt")
+shader_parameter/opacity = 0.0
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/normal_scale = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxav3"]
+render_priority = 0
+shader = ExtResource("4_y58yt")
+shader_parameter/opacity = 0.0
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/normal_scale = 1.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5j5yt"]
+resource_local_to_scene = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2o6t"]
+size = Vector3(5, 2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_feb5d"]
+size = Vector3(5, 2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fc0e3"]
+size = Vector3(0.1, 2, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
+size = Vector3(0.1, 2, 5)
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_e2o6t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+offset_left = -63.0
+offset_top = -63.0
+offset_right = 1205.0
+offset_bottom = 711.0
+color = Color(0, 0, 0, 1)
+
+[node name="ExperienceController" parent="." instance=ExtResource("4_gsayk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9898537)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_qbgyn")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(-0.5042288, 0.20910586, 0.8378712, 0.2568889, -0.88999856, 0.3767103, 0.82447654, 0.40518793, 0.39504588, -1.3014822, 4.207686, -0.74361753)
+light_color = Color(0.6901961, 0.76862746, 0.87058824, 1)
+light_energy = 1.951
+light_volumetric_fog_energy = 3.0
+shadow_enabled = true
+
+[node name="Intro Screen" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Intro Screen"]
+visible = false
+offset_right = 1213.0
+offset_bottom = 1213.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Intro Screen"]
+visible = false
+offset_left = 103.0
+offset_top = 138.0
+offset_right = 1054.0
+offset_bottom = 499.0
+text = "Welcome to Għadni Ħajja, a VR choreographic experiment produced by the Performing Heritage working group of ImPulse.
+This is a 10-minute virtual reality experience that explores the creative possibilities of digitised heritage assets for storytelling and performance.
+
+As a research experiment, this work does not aim to present a fully finalised performance outcome. Instead, it invites audiences into an immersive and engaging performance experience that explores new relationships between dance, heritage, and digital technology.
+
+The performance will begin simultaneously for all participants.
+
+If at any point during the experience you wish to step out, that is absolutely fine. Simply place both hands on your headset, and a member of our team will assist you in removing it without disturbing the experience for the other participants.
+
+Once the performance has finished, you may remove the headset yourself."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Node3D" type="Node3D" parent="."]
+script = ExtResource("3_kb4no")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 0, 0)
+mesh = SubResource("SphereMesh_c8nfc")
+surface_material_override/0 = SubResource("ShaderMaterial_oxcik")
+
+[node name="Room" type="Node3D" parent="."]
+script = ExtResource("2_ktwa8")
+fade_root_path = NodePath("TempleRoom")
+
+[node name="Floor" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4596112, 0, 0)
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_c8nfc")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Room/Floor"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.005777359, -0.25314784, 0.0082092285)
+shape = SubResource("BoxShape3D_oxcik")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06699991, 0, -0.5624878)
+visible = false
+mesh = ExtResource("3_157ky")
+surface_material_override/0 = SubResource("ShaderMaterial_obhq2")
+
+[node name="Floor2" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4577775, 0, 0.68975925)
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_c8nfc")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Room/Floor2"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.005777359, -0.25314784, 0.0082092285)
+shape = SubResource("BoxShape3D_oxcik")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Floor2"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.06699991, 0, -0.7590232)
+visible = false
+mesh = ExtResource("5_5j5yt")
+surface_material_override/0 = SubResource("ShaderMaterial_oxav3")
+
+[node name="BoundaryWalls" type="StaticBody3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5122986, 0, 0)
+physics_material_override = SubResource("PhysicsMaterial_5j5yt")
+
+[node name="NorthWall" type="CollisionShape3D" parent="Room/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2.55)
+shape = SubResource("BoxShape3D_e2o6t")
+debug_color = Color(0, 0.6, 0.7019608, 0)
+
+[node name="SouthWall" type="CollisionShape3D" parent="Room/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2.55)
+shape = SubResource("BoxShape3D_feb5d")
+debug_color = Color(0, 0.6, 0.7019608, 0)
+
+[node name="EastWall" type="CollisionShape3D" parent="Room/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 1, 0)
+shape = SubResource("BoxShape3D_fc0e3")
+debug_color = Color(0, 0.6, 0.7019608, 0)
+
+[node name="WestWall" type="CollisionShape3D" parent="Room/BoundaryWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.55, 1, 0)
+shape = SubResource("BoxShape3D_7jktm")
+debug_color = Color(0, 0.6, 0.7019608, 0)
+
+[node name="TempleRoom" parent="Room" instance=ExtResource("9_kb4no")]
+
+[node name="TempleSpirit_PaulaMocap" parent="." instance=ExtResource("6_kb4no")]
+transform = Transform3D(0.99940836, 0, 0.03439363, 0, 1, 0, -0.03439363, 0, 0.99940836, 0, 0, -2.5)
+visible = false
+
+[node name="CharacterGlowSound" type="AudioStreamPlayer3D" parent="TempleSpirit_PaulaMocap"]
+stream = ExtResource("7_cgagh")
+
+[node name="TempleSpirit_CraftingProps" parent="." instance=ExtResource("13_5j5yt")]
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 0, 0, -2.5)
+visible = false
+
+[node name="Bird_Model" parent="." instance=ExtResource("13_cgagh")]
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, 0, 0, -2.5)
+visible = false
+script = ExtResource("14_4b4yl")
+
+[node name="PerformanceTimeline" type="AnimationPlayer" parent="."]
+
+[node name="PerformanceTimelineController" type="Node" parent="."]
+script = ExtResource("15_4b4yl")
+use_debug_start_offset = true
+
+[node name="PerformanceAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_gf1f2")
+script = ExtResource("16_c8nfc")
+intro_music = ExtResource("4_gf1f2")
+announcement_audio = ExtResource("17_mg4hm")
+crafting_and_spirit_song_music = ExtResource("19_4b4yl")
+solar_wheel_poem = ExtResource("20_4b4yl")
+bird_overhead_sound = ExtResource("20_d8gmq")
+cactus_ambience = ExtResource("21_0u50o")
+migrant_bird_song = ExtResource("22_swbjq")
+
+[node name="SpatialPerformanceAudio" type="AudioStreamPlayer3D" parent="."]
+visible = false
+stream = ExtResource("4_gf1f2")
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.635)
+
+[node name="SpawnPoint1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0.9999997, 0, 0, 0, 1, 0, 0, 0, 0.9999997, 0.28876257, 0, 0.67414063)
+
+[node name="SpawnPoint3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4424684, 0, -0.4549278)
+
+[node name="SpawnPoint2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0.951057, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951057, -0.88407683, 0, 0.5957288)
+
+[node name="SpawnPoint4" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0.951057, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951057, 1.3333247, 0, 0.68296856)
+
+[node name="SpawnPoint5" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, 0.819152, 2, 0, -0.40172428)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://bawelyxwaohon")
+spawn_path = NodePath("../Players")

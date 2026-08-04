@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6kp1vkhy7vw4"]
+
+[ext_resource type="Script" uid="uid://c0mqsudsbprx7" path="res://scripts/main/my_experience.gd" id="1_6dos1"]
+[ext_resource type="PackedScene" uid="uid://cqg0mokvtw6i1" path="res://assets/models/avatars/cactus/scenes/cactus.tscn" id="2_e8joy"]
+
+[node name="MyExperience" type="Node3D"]
+script = ExtResource("1_6dos1")
+new_character_scene = ExtResource("2_e8joy")

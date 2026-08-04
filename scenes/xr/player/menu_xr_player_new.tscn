@@ -1,0 +1,178 @@
+[gd_scene load_steps=28 format=3 uid="uid://dl5luc6m8r2an"]
+
+[ext_resource type="PackedScene" uid="uid://cjcehqrfoxav3" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="1_mhk7n"]
+[ext_resource type="Script" uid="uid://bjvyr5qnd8soi" path="res://scripts/xr/hands/left_hand_tracking.gd" id="1_qiumx"]
+[ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="2_nldro"]
+[ext_resource type="Script" uid="uid://bsouqfb0oqmfm" path="res://addons/hand_pose_detector/hand_pose.gd" id="3_plfac"]
+[ext_resource type="Script" uid="uid://cx0blolh3j0yn" path="res://addons/hand_pose_detector/hand_pose_set.gd" id="4_qiumx"]
+[ext_resource type="PackedScene" uid="uid://bh8isvqs258cp" path="res://addons/hand_pose_detector/hand_pose_controller.tscn" id="5_jrmtv"]
+[ext_resource type="Script" uid="uid://dqkti4iob5qyi" path="res://addons/hand_pose_detector/hand_pose_action.gd" id="6_5g1gr"]
+[ext_resource type="Resource" uid="uid://ceofxcl7q122" path="res://addons/hand_pose_detector/poses/point.tres" id="7_nux44"]
+[ext_resource type="Resource" uid="uid://dhbqusuodrl3r" path="res://addons/hand_pose_detector/poses/fist.tres" id="8_gol7h"]
+[ext_resource type="Script" uid="uid://dwsowkhv1sn0n" path="res://addons/hand_pose_detector/hand_pose_action_map.gd" id="9_x5cyr"]
+[ext_resource type="PackedScene" uid="uid://dabmoo0spa6vg" path="res://addons/hand_pose_detector/hands/RightHandHumanoid.gltf" id="10_aqhob"]
+[ext_resource type="PackedScene" uid="uid://behgxmx7lseye" path="res://scenes/xr/interactions/function_pickup.tscn" id="11_2lh1b"]
+[ext_resource type="PackedScene" uid="uid://fiul51tsyoop" path="res://addons/godot-xr-tools/functions/function_teleport.tscn" id="12_iqk7v"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="13_2famp"]
+[ext_resource type="PackedScene" uid="uid://cqhw276realc" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="14_qiumx"]
+[ext_resource type="PackedScene" uid="uid://dbnt4c10vola0" path="res://scenes/xr/player/xr_tools_player_body.tscn" id="15_6b40k"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="15_jrmtv"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="17_5g1gr"]
+
+[sub_resource type="Resource" id="Resource_dfd7l"]
+script = ExtResource("4_qiumx")
+poses = Array[ExtResource("3_plfac")]([ExtResource("7_nux44"), ExtResource("8_gol7h")])
+metadata/_custom_type_script = "uid://cx0blolh3j0yn"
+
+[sub_resource type="Resource" id="Resource_aduci"]
+script = ExtResource("6_5g1gr")
+pose = ExtResource("7_nux44")
+action_name = "teleport"
+metadata/_custom_type_script = "uid://dqkti4iob5qyi"
+
+[sub_resource type="Resource" id="Resource_vn128"]
+script = ExtResource("6_5g1gr")
+pose = ExtResource("8_gol7h")
+action_type = 1
+action_name = "grip"
+metadata/_custom_type_script = "uid://dqkti4iob5qyi"
+
+[sub_resource type="Resource" id="Resource_nc818"]
+script = ExtResource("9_x5cyr")
+actions = Array[ExtResource("6_5g1gr")]([SubResource("Resource_aduci"), SubResource("Resource_vn128")])
+metadata/_custom_type_script = "uid://dwsowkhv1sn0n"
+
+[sub_resource type="Resource" id="Resource_yx46h"]
+script = ExtResource("6_5g1gr")
+pose = ExtResource("7_nux44")
+action_name = "teleport"
+metadata/_custom_type_script = "uid://dqkti4iob5qyi"
+
+[sub_resource type="Resource" id="Resource_cs476"]
+script = ExtResource("6_5g1gr")
+pose = ExtResource("8_gol7h")
+action_type = 1
+action_name = "grip"
+metadata/_custom_type_script = "uid://dqkti4iob5qyi"
+
+[sub_resource type="Resource" id="Resource_sbhav"]
+script = ExtResource("9_x5cyr")
+actions = Array[ExtResource("6_5g1gr")]([SubResource("Resource_yx46h"), SubResource("Resource_cs476")])
+metadata/_custom_type_script = "uid://dwsowkhv1sn0n"
+
+[sub_resource type="BoxMesh" id="BoxMesh_y263g"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fh80w"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="menu_xr_playerNEW" type="XROrigin3D"]
+current = true
+
+[node name="left hand tracking" type="XRNode3D" parent="."]
+tracker = &"/user/hand_tracker/left"
+show_when_tracked = true
+script = ExtResource("1_qiumx")
+left_hand_offset_X = -0.25
+
+[node name="LeftHandHumanoid3" parent="left hand tracking" instance=ExtResource("1_mhk7n")]
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="left hand tracking/LeftHandHumanoid3/LeftHandHumanoid/Skeleton3D" index="1"]
+
+[node name="HandPoseDetector" parent="left hand tracking" instance=ExtResource("2_nldro")]
+hand_pose_set = SubResource("Resource_dfd7l")
+
+[node name="HandPoseController" parent="left hand tracking/HandPoseDetector" instance=ExtResource("5_jrmtv")]
+controller_action_map = SubResource("Resource_nc818")
+
+[node name="right hand tracking" type="XRNode3D" parent="."]
+tracker = &"/user/hand_tracker/right"
+show_when_tracked = true
+
+[node name="RightHandHumanoid3" parent="right hand tracking" instance=ExtResource("10_aqhob")]
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="right hand tracking/RightHandHumanoid3/RightHandHumanoid/Skeleton3D" index="1"]
+hand_tracker = &"/user/hand_tracker/right"
+
+[node name="HandPoseDetector" parent="right hand tracking" instance=ExtResource("2_nldro")]
+hand_tracker_name = "/user/hand_tracker/right"
+hand_pose_set = SubResource("Resource_dfd7l")
+
+[node name="HandPoseController" parent="right hand tracking/HandPoseDetector" instance=ExtResource("5_jrmtv")]
+controller_tracker_name = "/user/hand_pose_controller/right"
+controller_action_map = SubResource("Resource_sbhav")
+hand_tracker_name = "/user/hand_tracker/right"
+
+[node name="left hand" type="XRController3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059820652, 0.10678166, -0.24385202)
+tracker = &"left_hand"
+show_when_tracked = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="left hand"]
+visible = false
+mesh = SubResource("BoxMesh_y263g")
+
+[node name="FunctionPickup" parent="left hand" instance=ExtResource("11_2lh1b")]
+action_button_action = "grip"
+grab_distance = 0.5
+ranged_enable = false
+
+[node name="FunctionTeleport" parent="left hand" instance=ExtResource("12_iqk7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+teleport_button_action = "teleport"
+
+[node name="FunctionPointer" parent="left hand" instance=ExtResource("14_qiumx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.05, -0.1)
+show_laser = 2
+laser_length = 1
+
+[node name="LeftHand" parent="left hand" instance=ExtResource("15_jrmtv")]
+visible = false
+
+[node name="right hand" type="XRController3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045625687, 0.09294158, -0.2435304)
+tracker = &"right_hand"
+show_when_tracked = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="right hand"]
+visible = false
+mesh = SubResource("BoxMesh_fh80w")
+
+[node name="FunctionPickup" parent="right hand" instance=ExtResource("13_2famp")]
+enabled = false
+action_button_action = "grip"
+grab_distance = 0.5
+
+[node name="FunctionTeleport" parent="right hand" instance=ExtResource("12_iqk7v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+enabled = false
+teleport_button_action = "teleport"
+
+[node name="FunctionPointer" parent="right hand" instance=ExtResource("14_qiumx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.1)
+show_laser = 2
+laser_length = 1
+
+[node name="RightHand" parent="right hand" instance=ExtResource("17_5g1gr")]
+visible = false
+
+[node name="XRToolsPlayerBody" parent="." instance=ExtResource("15_6b40k")]
+visible = false
+collision_layer = 2
+player_calibrate_height = false
+player_height_max = 1.7
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2892076, -0.8)
+visible = false
+pixel_size = 0.001
+no_depth_test = true
+outline_modulate = Color(0, 0, 0, 0)
+text = "Hello world...\""
+outline_size = 0
+vertical_alignment = 2
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+
+[editable path="left hand tracking/LeftHandHumanoid3"]
+[editable path="right hand tracking/RightHandHumanoid3"]

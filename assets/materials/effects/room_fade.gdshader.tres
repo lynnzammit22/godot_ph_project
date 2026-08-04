@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dn1mwnntprhqn"]
+
+[ext_resource type="Shader" uid="uid://bd11m7p1d2tne" path="res://assets/shaders/effects/room_fade.gdshader.gdshader" id="1_majr8"]
+
+[resource]
+resource_name = "Stones1"
+render_priority = 0
+shader = ExtResource("1_majr8")
+shader_parameter/opacity = 0.0
+shader_parameter/albedo = Color(0.79215485, 0.6705886, 0.4862747, 1)
+shader_parameter/roughness = 1.0
+shader_parameter/normal_scale = 0.0

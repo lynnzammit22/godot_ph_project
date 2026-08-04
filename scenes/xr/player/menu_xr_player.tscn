@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfhoitjsdt34t"]
+
+[ext_resource type="PackedScene" uid="uid://bp51ysdjwgfk2" path="res://scenes/xr/hands/handsystem.tscn" id="4_dnktf"]
+
+[node name="MenuXRPlayer" type="XROrigin3D"]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+
+[node name="XROrigin3D2" parent="." instance=ExtResource("4_dnktf")]

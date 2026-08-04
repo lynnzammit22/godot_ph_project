@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbnt4c10vola0"]
+
+[ext_resource type="Script" uid="uid://ck4yn3hxuobj7" path="res://addons/godot-xr-tools/player/player_body.gd" id="1_wvdl4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kt2ct"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bvfeu"]
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="XRToolsPlayerBody" type="CharacterBody3D"]
+script = ExtResource("1_wvdl4")
+metadata/_custom_type_script = "uid://ck4yn3hxuobj7"
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+transform = Transform3D(-0.9879491, 0, -0.15477929, 0, 1, 0, 0.15477929, 0, -0.9879491, 7.246128, 32.659946, -714.82965)
+fov = 55.90214
+
+[node name="Left controller" type="XRController3D" parent="."]
+tracker = &"left_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Left controller"]
+mesh = SubResource("BoxMesh_kt2ct")
+
+[node name="Right controller" type="XRController3D" parent="."]
+tracker = &"right_hand"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Right controller"]
+mesh = SubResource("BoxMesh_bvfeu")

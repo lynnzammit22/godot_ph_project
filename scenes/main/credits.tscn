@@ -1,0 +1,164 @@
+[gd_scene load_steps=13 format=3 uid="uid://bmrly4i66dews"]
+
+[ext_resource type="Script" uid="uid://bx6nncexgi1aw" path="res://scripts/main/credits.gd" id="1_d3e5d"]
+[ext_resource type="Material" uid="uid://ce1strjwpom3f" path="res://assets/materials/effects/text.tres" id="2_omoff"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3e5d"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.011764706, 0.011764706, 0.011764706, 0.92941177)
+
+[sub_resource type="QuadMesh" id="QuadMesh_omoff"]
+material = SubResource("StandardMaterial3D_d3e5d")
+size = Vector2(4.5, 5.3)
+
+[sub_resource type="TextMesh" id="TextMesh_0u50o"]
+material = ExtResource("2_omoff")
+text = "CREDITS"
+font_size = 44
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 900.0
+
+[sub_resource type="TextMesh" id="TextMesh_uuwcm"]
+material = ExtResource("2_omoff")
+text = "Executive Director
+Artistic Direction & Choreography
+Sound Artist & Researcher
+3D Modelling & Animation
+Animation & Game Development
+Music Composer
+Singer
+Singer
+Dancer"
+font_size = 30
+horizontal_alignment = 2
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 900.0
+
+[sub_resource type="TextMesh" id="TextMesh_g8xql"]
+material = ExtResource("2_omoff")
+text = "ADNAN HADŽI
+PAULA GUZZANTI
+LUKA PRINČIČ
+LYNN ZAMMIT RUSSELL
+ELENA SAID
+VERONIQUE VELLA
+RACHEL FABRI
+SEAN BORG
+SARAH SAMMUT"
+font_size = 30
+horizontal_alignment = 0
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 900.0
+
+[sub_resource type="TextMesh" id="TextMesh_d3e5d"]
+material = ExtResource("2_omoff")
+text = "ADDITIONAL ATTRIBUTION"
+font_size = 34
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 900.0
+
+[sub_resource type="TextMesh" id="TextMesh_omoff"]
+material = ExtResource("2_omoff")
+text = "Tower Crane · Chamod1999 · Sketchfab · CC BY 4.0
+Temple Spirit Dress · Elvaerwyn · MakeHuman Community · CC BY
+Temple Spirit Hair · punkduck · MakeHuman Community · CC BY"
+font_size = 24
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 2000.0
+
+[sub_resource type="TextMesh" id="TextMesh_no7t3"]
+material = ExtResource("2_omoff")
+text = "Assets modified and animated for this production."
+font_size = 22
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 2000.0
+
+[sub_resource type="TextMesh" id="TextMesh_uubpu"]
+material = ExtResource("2_omoff")
+text = "SPECIAL THANKS"
+font_size = 34
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 900.0
+
+[sub_resource type="TextMesh" id="TextMesh_e3alb"]
+material = ExtResource("2_omoff")
+text = "Heritage Malta
+Magna Żmien"
+font_size = 30
+line_spacing = 10.0
+autowrap_mode = 1
+pixel_size = 0.004
+depth = 0.002
+width = 2000.0
+
+[node name="Credits" type="Node3D"]
+script = ExtResource("1_d3e5d")
+
+[node name="CreditsBackground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.229, -0.02)
+mesh = SubResource("QuadMesh_omoff")
+
+[node name="CreditsTitle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_0u50o")
+
+[node name="CreditsRoles" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, -0.02, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_uuwcm")
+
+[node name="CreditsNames" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.02, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_g8xql")
+
+[node name="AttributionTitle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.425, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_d3e5d")
+
+[node name="AttributionNames" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012, -1.9491234, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_omoff")
+
+[node name="AttributionNote" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024, -2.3654513, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_no7t3")
+skeleton = NodePath("../AttributionNames")
+
+[node name="SpecialThanksTitle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024, -2.96454, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_uubpu")
+skeleton = NodePath("../AttributionNote")
+
+[node name="SpecialThanksNames" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.036, -3.4241838, 0)
+material_override = ExtResource("2_omoff")
+mesh = SubResource("TextMesh_e3alb")
+skeleton = NodePath("../AttributionNote")

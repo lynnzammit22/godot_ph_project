@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://b7mkg6uvtwgw8"]
+
+[ext_resource type="Texture2D" uid="uid://y6fysruavdbb" path="res://assets/models/avatars/cactus/model/Cactus_Model_cactus texture.png" id="1_kmg2i"]
+
+[resource]
+albedo_texture = ExtResource("1_kmg2i")
+emission_enabled = true
+emission_energy_multiplier = 0.2
+emission_texture = ExtResource("1_kmg2i")

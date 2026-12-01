@@ -1,16 +1,17 @@
-[gd_scene load_steps=36 format=3 uid="uid://djtnoupgc837l"]
+[gd_scene load_steps=41 format=3 uid="uid://djtnoupgc837l"]
 
 [ext_resource type="Script" uid="uid://dh3o17nqogfsm" path="res://scripts/main/game.gd" id="1_e2o6t"]
 [ext_resource type="Script" uid="uid://4tgyery50iv3" path="res://scripts/xr/effects/roomfadein.gd" id="2_ktwa8"]
+[ext_resource type="Shader" uid="uid://dqotio16l3yo5" path="res://assets/shaders/effects/glitch.gdshader" id="2_swbjq"]
+[ext_resource type="Environment" uid="uid://qjvou535oqw0" path="res://assets/environments/normal_environment.tres" id="3_0u50o"]
 [ext_resource type="ArrayMesh" uid="uid://d27bup6ripsbi" path="res://assets/materials/environment/temple/Temple_Floor_Stones_02.tres" id="3_157ky"]
-[ext_resource type="Script" uid="uid://dgvh2p4lr6rk3" path="res://scripts/xr/effects/bubble.gd" id="3_kb4no"]
-[ext_resource type="Shader" uid="uid://drcpj3v0bd8ry" path="res://assets/shaders/environment/skyshader.gdshader" id="4_cgagh"]
 [ext_resource type="AudioStream" uid="uid://datceyccx1e5q" path="res://assets/audio/spirit_song_intro_Selection.mp3" id="4_gf1f2"]
 [ext_resource type="PackedScene" uid="uid://c6kp1vkhy7vw4" path="res://scenes/main/my_experience.tscn" id="4_gsayk"]
 [ext_resource type="Shader" uid="uid://bd11m7p1d2tne" path="res://assets/shaders/effects/room_fade.gdshader.gdshader" id="4_y58yt"]
 [ext_resource type="ArrayMesh" uid="uid://cwemdjhrsyqbg" path="res://assets/materials/environment/temple/Temple_Floor_SM.tres" id="5_5j5yt"]
 [ext_resource type="PackedScene" uid="uid://dyrc2nc4521qj" path="res://assets/models/avatars/temple_spirit/scenes/temple_spirit_paula_mocap3.tscn" id="6_kb4no"]
 [ext_resource type="AudioStream" uid="uid://b6oovj2ubtelk" path="res://assets/audio/Ghadni Hajja_FNAL1_MASTERED.wav" id="7_cgagh"]
+[ext_resource type="Shader" uid="uid://b414kj6de000e" path="res://assets/materials/effects/passthrough_shader.gdshader" id="8_mg4hm"]
 [ext_resource type="PackedScene" uid="uid://di0pllcsmb45" path="res://assets/models/environment/temple/TempleRoom.glb" id="9_kb4no"]
 [ext_resource type="PackedScene" uid="uid://cltatqd8hnmhd" path="res://assets/models/props/Crafting/scenes/temple_spirit_crafting_props.tscn" id="13_5j5yt"]
 [ext_resource type="PackedScene" uid="uid://dd0d5uy2nqq1k" path="res://assets/models/avatars/bird/scenes/bird_scene.tscn" id="13_cgagh"]
@@ -22,23 +23,21 @@
 [ext_resource type="AudioStream" uid="uid://dv26axwebb5jw" path="res://assets/audio/POEM 3_MASTERED.mp3" id="20_4b4yl"]
 [ext_resource type="AudioStream" uid="uid://djnnjy1fo5jr5" path="res://assets/audio/Blue_Rock_Thrush_Bird_Sound.mp3" id="20_d8gmq"]
 [ext_resource type="AudioStream" uid="uid://bwts0hdfoof7o" path="res://assets/audio/hard_ambience3_MOD.mp3" id="21_0u50o"]
-[ext_resource type="AudioStream" uid="uid://dn5h61dai64qe" path="res://assets/audio/The Migrant Bird_SHORT.mp3" id="22_swbjq"]
+[ext_resource type="PackedScene" uid="uid://0edqnoe3rk35" path="res://assets/models/environment/urban/tower_crane_animated.tscn" id="24_fyutr"]
+[ext_resource type="AudioStream" uid="uid://bgor735k3knf8" path="res://assets/audio/The Migrant Bird_SHORT_TAILed2.mp3" id="24_uuwcm"]
+[ext_resource type="Script" uid="uid://ps62ur5btxsu" path="res://assets/models/environment/urban/tower_crane_animated.gd" id="25_0u50o"]
+[ext_resource type="PackedScene" uid="uid://cr2ibxw3bb8t" path="res://scenes/main/ggantija_360_video_collage.tscn" id="25_d8gmq"]
+[ext_resource type="AudioStream" uid="uid://c38q1tpjacyd2" path="res://assets/audio/hand_off_audio.mp3" id="25_uuwcm"]
 
-[sub_resource type="Environment" id="Environment_qbgyn"]
-background_mode = 1
-background_color = Color(0, 0, 0, 0)
-background_energy_multiplier = 0.2
-ambient_light_source = 1
-
-[sub_resource type="SphereMesh" id="SphereMesh_c8nfc"]
-radius = 9.474
-height = 16.384
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxcik"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uuwcm"]
 render_priority = 0
-shader = ExtResource("4_cgagh")
-shader_parameter/sky_color = Color(0.01, 0.02, 0.08, 1)
-shader_parameter/fade = 1.0
+shader = ExtResource("2_swbjq")
+shader_parameter/glitch_intensity = 0.0
+shader_parameter/shake_power = 0.3
+shader_parameter/shake_rate = 1.0
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.50000002375
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c8nfc"]
 resource_local_to_scene = true
@@ -47,6 +46,7 @@ resource_local_to_scene = true
 size = Vector3(50, 1, 50)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_obhq2"]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_y58yt")
 shader_parameter/opacity = 0.0
@@ -55,6 +55,7 @@ shader_parameter/roughness = 1.0
 shader_parameter/normal_scale = 1.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oxav3"]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("4_y58yt")
 shader_parameter/opacity = 0.0
@@ -77,6 +78,16 @@ size = Vector3(0.1, 2, 5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
 size = Vector3(0.1, 2, 5)
 
+[sub_resource type="SphereMesh" id="SphereMesh_c8nfc"]
+radius = 9.474
+height = 16.384
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxcik"]
+render_priority = -1
+shader = ExtResource("8_mg4hm")
+shader_parameter/sky_color = Color(0.01, 0.02, 0.08, 1)
+shader_parameter/opacity = 1.0
+
 [node name="Game" type="Node3D"]
 script = ExtResource("1_e2o6t")
 
@@ -91,11 +102,20 @@ offset_right = 1205.0
 offset_bottom = 711.0
 color = Color(0, 0, 0, 1)
 
+[node name="GlitchRect" type="ColorRect" parent="CanvasLayer"]
+visible = false
+material = SubResource("ShaderMaterial_uuwcm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="ExperienceController" parent="." instance=ExtResource("4_gsayk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9898537)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_qbgyn")
+environment = ExtResource("3_0u50o")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(-0.5042288, 0.20910586, 0.8378712, 0.2568889, -0.88999856, 0.3767103, 0.82447654, 0.40518793, 0.39504588, -1.3014822, 4.207686, -0.74361753)
@@ -135,17 +155,11 @@ vertical_alignment = 1
 autowrap_mode = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Node3D" type="Node3D" parent="."]
-script = ExtResource("3_kb4no")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
-transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 0, 0)
-mesh = SubResource("SphereMesh_c8nfc")
-surface_material_override/0 = SubResource("ShaderMaterial_oxcik")
-
 [node name="Room" type="Node3D" parent="."]
 script = ExtResource("2_ktwa8")
-fade_root_path = NodePath("TempleRoom")
+fade_time = 12.0
+fade_out_start_time = 1200.0
+fade_root_path = NodePath("XRCamera3D/PassthroughMask")
 
 [node name="Floor" type="StaticBody3D" parent="Room"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4596112, 0, 0)
@@ -203,6 +217,13 @@ debug_color = Color(0, 0.6, 0.7019608, 0)
 
 [node name="TempleRoom" parent="Room" instance=ExtResource("9_kb4no")]
 
+[node name="Sphere" type="Node3D" parent="Room"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Sphere"]
+transform = Transform3D(50, 0, 0, 0, 50, 0, 0, 0, 50, 0, 0, 0)
+mesh = SubResource("SphereMesh_c8nfc")
+surface_material_override/0 = SubResource("ShaderMaterial_oxcik")
+
 [node name="TempleSpirit_PaulaMocap" parent="." instance=ExtResource("6_kb4no")]
 transform = Transform3D(0.99940836, 0, 0.03439363, 0, 1, 0, -0.03439363, 0, 0.99940836, 0, 0, -2.5)
 visible = false
@@ -223,7 +244,7 @@ script = ExtResource("14_4b4yl")
 
 [node name="PerformanceTimelineController" type="Node" parent="."]
 script = ExtResource("15_4b4yl")
-use_debug_start_offset = true
+debug_start_offset_seconds = 300.0
 
 [node name="PerformanceAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_gf1f2")
@@ -234,7 +255,8 @@ crafting_and_spirit_song_music = ExtResource("19_4b4yl")
 solar_wheel_poem = ExtResource("20_4b4yl")
 bird_overhead_sound = ExtResource("20_d8gmq")
 cactus_ambience = ExtResource("21_0u50o")
-migrant_bird_song = ExtResource("22_swbjq")
+migrant_bird_song = ExtResource("24_uuwcm")
+orb_handoff_audio = ExtResource("25_uuwcm")
 
 [node name="SpatialPerformanceAudio" type="AudioStreamPlayer3D" parent="."]
 visible = false
@@ -263,3 +285,19 @@ transform = Transform3D(0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, 0.819152, 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 _spawnable_scenes = PackedStringArray("uid://bawelyxwaohon")
 spawn_path = NodePath("../Players")
+
+[node name="TowerCrane" parent="." instance=ExtResource("24_fyutr")]
+transform = Transform3D(0.13143823, 0, 0.1507448, 0, 0.2, 0, -0.1507448, 0, 0.13143823, -9.103863, 0.20313013, 0.77573586)
+visible = false
+script = ExtResource("25_0u50o")
+
+[node name="TowerCrane2" parent="." instance=ExtResource("24_fyutr")]
+transform = Transform3D(0.05124099, 0, -0.19332449, 0, 0.2, 0, 0.19332449, 0, 0.05124099, 6.2158184, 0.14668906, -7.8826933)
+visible = false
+script = ExtResource("25_0u50o")
+
+[node name="Ggantija_360Video_Collage" parent="." instance=ExtResource("25_d8gmq")]
+visible = false
+credits_distance = 5.5
+
+[editable path="Room/TempleRoom"]

@@ -1,0 +1,43 @@
+[gd_scene load_steps=10 format=3 uid="uid://cr2ibxw3bb8t"]
+
+[ext_resource type="Script" uid="uid://dps2nmxg4x73x" path="res://scripts/main/ggantija_360_video_collage.gd" id="1_ck0o7"]
+[ext_resource type="Environment" uid="uid://bnobf5ig02cpa" path="res://assets/environments/ggantija_360_environment.tres" id="2_ck0o7"]
+[ext_resource type="PackedScene" uid="uid://bmrly4i66dews" path="res://scenes/main/credits.tscn" id="3_waa0s"]
+[ext_resource type="PackedScene" uid="uid://bytlyej0qrauu" path="res://scenes/main/ArchiveVideoPanel.tscn" id="4_go6mg"]
+[ext_resource type="VideoStream" uid="uid://di2ts6jlef5lk" path="res://assets/video/C103-N8-001 excerpt 2-converted.ogv" id="5_1v15j"]
+[ext_resource type="VideoStream" uid="uid://dxgvvyx7oscja" path="res://assets/video/C107-N8-019 excerpt 1-converted.ogv" id="6_u38n5"]
+[ext_resource type="VideoStream" uid="uid://grud36vs36je" path="res://assets/video/C026-S8-003 excerpt 1-converted.ogv" id="7_jhmy5"]
+[ext_resource type="VideoStream" uid="uid://caij4wl7rbtnd" path="res://assets/video/C103-N8-001 excerpt 1-converted.ogv" id="8_4jqa7"]
+[ext_resource type="AudioStream" uid="uid://dn34yqm0c8j5i" path="res://assets/audio/end_credits_variation_2026-10-29_1237.mp3" id="9_u38n5"]
+
+[node name="Ggantija_360Video_Collage" type="Node3D"]
+script = ExtResource("1_ck0o7")
+ending_environment = ExtResource("2_ck0o7")
+
+[node name="EndingRig" type="Node3D" parent="."]
+
+[node name="Credits" parent="EndingRig" instance=ExtResource("3_waa0s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39907867, 0)
+
+[node name="VideoFragments" type="Node3D" parent="EndingRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40092134, 0)
+
+[node name="VideoLeftNear" parent="EndingRig/VideoFragments" instance=ExtResource("4_go6mg")]
+transform = Transform3D(1.7386664, 0, 0.46587425, 0, 1.8, 0, -0.46587425, 0, 1.7386664, -7, 0.2, -0.073)
+video_stream = ExtResource("5_1v15j")
+
+[node name="VideoRightNear" parent="EndingRig/VideoFragments" instance=ExtResource("4_go6mg")]
+transform = Transform3D(1.7386665, 0, -0.46587396, 0, 1.8, 0, 0.46587396, 0, 1.7386665, 7, 0.2, -0.073)
+video_stream = ExtResource("6_u38n5")
+
+[node name="VideoLeftFar" parent="EndingRig/VideoFragments" instance=ExtResource("4_go6mg")]
+transform = Transform3D(1.4265848, 0, 0.4635255, 0, 1.5, 0, -0.4635255, 0, 1.4265848, -4.468, 3, -3.201)
+video_stream = ExtResource("7_jhmy5")
+
+[node name="VideoRightFar" parent="EndingRig/VideoFragments" instance=ExtResource("4_go6mg")]
+transform = Transform3D(1.4265848, 0, -0.46352547, 0, 1.5, 0, 0.46352547, 0, 1.4265848, 4.468, 3, -3.201)
+video_stream = ExtResource("8_4jqa7")
+
+[node name="EndingMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_u38n5")
+volume_db = -6.0

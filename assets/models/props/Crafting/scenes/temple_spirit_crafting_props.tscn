@@ -8,7 +8,7 @@
 script = ExtResource("2_0h3c1")
 
 [node name="AxePendant_EXPORT" parent="Props_GLB_Root" index="0"]
-transform = Transform3D(0.99999917, 0, 0, 0, 0.99999917, 0, 0, 0, 0.9999991, 0.20906866, 0.28514984, 0.320751)
+transform = Transform3D(2.75, 0, 0, 0, 2.75, 0, 0, 0, 2.75, 0.20906866, 0.28514984, 0.320751)
 
 [node name="Drill_Tip_EXPORT" parent="Props_GLB_Root" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
@@ -17,7 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 visible = false
 
 [node name="RightCord_001" parent="Props_GLB_Root/Drill_Tip_EXPORT" index="6"]
-transform = Transform3D(-0.00039548526, -0.9999992, 0.001175729, -0.9983267, 0.00032684472, -0.057818744, -0.057818342, 0.0011966294, 0.9983255, -0.10208787, 0.30573604, 0.05082236)
+transform = Transform3D(-0.00039548526, -0.9999992, 0.0011757289, -0.9983267, 0.00032684472, -0.05781874, -0.057818342, 0.0011966294, 0.99832547, -0.10208787, 0.30573604, 0.05082236)
 visible = false
 
 [node name="Spindle_001" parent="Props_GLB_Root/Drill_Tip_EXPORT" index="7"]

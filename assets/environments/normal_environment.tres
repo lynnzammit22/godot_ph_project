@@ -1,0 +1,10 @@
+[gd_resource type="Environment" format=3 uid="uid://qjvou535oqw0"]
+
+[resource]
+background_color = Color(0, 0, 0, 0)
+background_energy_multiplier = 0.2
+ambient_light_source = 1
+glow_enabled = true
+glow_intensity = 2.34
+glow_bloom = 0.37
+glow_hdr_threshold = 0.9

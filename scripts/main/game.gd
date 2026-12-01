@@ -5,7 +5,6 @@ extends Node3D
 # This Game script only starts/stops the shared performance.
 
 @export var orient_room_to_headset_on_start := true
-@export var xr_camera_path: NodePath
 @export var experience_controller_path: NodePath = ^"ExperienceController"
 @export var room_fade_path: NodePath = ^"Room"
 @export var performance_timeline_controller_path: NodePath = ^"PerformanceTimelineController"
@@ -29,21 +28,68 @@ func _ready() -> void:
 
 	call_deferred("enable_passthrough")
 
+func get_local_xr_camera() -> XRCamera3D:
+	# Best option: ask the active viewport which camera it is using.
+	var current_camera := get_viewport().get_camera_3d()
+
+	if current_camera is XRCamera3D:
+		print(
+			"Game: active XR camera found: ",
+			current_camera.get_path()
+		)
+		return current_camera as XRCamera3D
+
+	# Backup: search the whole running scene tree.
+	var xr_cameras := get_tree().root.find_children(
+		"*",
+		"XRCamera3D",
+		true,
+		false
+	)
+
+	# Prefer one marked current.
+	for node in xr_cameras:
+		if node is XRCamera3D:
+			var camera := node as XRCamera3D
+
+			if camera.current:
+				print(
+					"Game: current XR camera found by search: ",
+					camera.get_path()
+				)
+				return camera
+
+	# Last-resort fallback.
+	if xr_cameras.size() > 0:
+		var camera := xr_cameras[0] as XRCamera3D
+
+		print(
+			"Game: fallback XR camera found: ",
+			camera.get_path()
+		)
+
+		return camera
+
+	print("Game: no XRCamera3D found anywhere in scene tree.")
+	return null
+
 func enable_passthrough() -> bool:
 	var xr_interface: XRInterface = XRServer.primary_interface
 
 	if xr_interface == null:
 		return false
 
+	var modes := xr_interface.get_supported_environment_blend_modes()
+
+	# Put the XR compositor back into a passthrough-compatible mode.
+	if modes.has(XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND):
+		xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND
+
 	if xr_interface.is_passthrough_supported():
 		if not xr_interface.start_passthrough():
 			return false
 	else:
-		var modes := xr_interface.get_supported_environment_blend_modes()
-
-		if modes.has(XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND):
-			xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND
-		else:
+		if not modes.has(XRInterface.XR_ENV_BLEND_MODE_ALPHA_BLEND):
 			return false
 
 	get_viewport().transparent_bg = true
@@ -58,6 +104,26 @@ func enable_passthrough() -> bool:
 		world_environment.environment.background_color = Color(0, 0, 0, 0)
 
 	return true
+
+func disable_passthrough_for_virtual_scene() -> bool:
+	print("Game: switching from passthrough to opaque VR.")
+
+	var xr_interface: XRInterface = XRServer.primary_interface
+	var success := true
+
+	if xr_interface:
+		var modes := xr_interface.get_supported_environment_blend_modes()
+
+		if modes.has(XRInterface.XR_ENV_BLEND_MODE_OPAQUE):
+			xr_interface.environment_blend_mode = XRInterface.XR_ENV_BLEND_MODE_OPAQUE
+		else:
+			push_warning("Game: XR runtime does not report OPAQUE environment blend support.")
+			success = false
+
+	# The 360 WorldEnvironment needs an opaque viewport.
+	get_viewport().transparent_bg = false
+
+	return success
 
 # Called by main.gd on every peer after host presses Start.
 # Keep this method name because main.gd calls it.
@@ -76,12 +142,31 @@ func start_game(peer_ids: Array) -> void:
 # Called by main.gd after the shared network start time is reached.
 # This is the important music/animation sync entry point.
 func start_performance_at_offset(offset_seconds: float) -> void:
-	print("Starting synced performance on peer: ", multiplayer.get_unique_id())
-	print("Offset seconds: ", offset_seconds)
+	var effective_offset := offset_seconds
 
-	# _start_room_fade_at_offset(offset_seconds)
-	_start_my_experience_at_offset(offset_seconds)
-	_start_performance_timeline_controller_at_offset(offset_seconds)
+	# Make the PerformanceTimeline debug offset apply to the
+	# ENTIRE performance, including ExperienceController.
+	if is_instance_valid(performance_timeline_controller):
+		var use_debug: Variant = performance_timeline_controller.get(
+			"use_debug_start_offset"
+		)
+
+		if use_debug == true:
+			effective_offset = float(
+				performance_timeline_controller.get(
+					"debug_start_offset_seconds"
+				)
+			)
+
+	print(
+		"Starting synced performance on peer: ",
+		multiplayer.get_unique_id()
+	)
+	print("Network offset: ", offset_seconds)
+	print("Effective performance offset: ", effective_offset)
+
+	_start_my_experience_at_offset(effective_offset)
+	_start_performance_timeline_controller_at_offset(effective_offset)
 
 func _start_room_fade_at_offset(offset_seconds: float) -> void:
 	if is_instance_valid(room_fade_controller) and room_fade_controller.has_method("start_fade"):
@@ -136,12 +221,10 @@ func _find_animation_trees(root: Node) -> Array[AnimationTree]:
 
 
 func _orient_room_to_headset_start() -> void:
-	if xr_camera_path == NodePath():
-		return
-
-	var xr_camera := get_node_or_null(xr_camera_path) as XRCamera3D
+	var xr_camera := get_local_xr_camera()
 
 	if not is_instance_valid(xr_camera):
+		print("Game: cannot orient room — local XR camera not found.")
 		return
 
 	var forward := -xr_camera.global_transform.basis.z
@@ -151,4 +234,12 @@ func _orient_room_to_headset_start() -> void:
 		return
 
 	forward = forward.normalized()
-	look_at(global_position + forward, Vector3.UP)
+
+	var target_yaw := atan2(-forward.x, -forward.z)
+
+	rotation.y = target_yaw
+
+	print(
+		"Game: room oriented to headset. Camera = ",
+		xr_camera.get_path()
+	)

@@ -8,8 +8,10 @@
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_6q06x")
+solo_mode = true
 use_vr_menu = true
-vr_join_ip = "192.168.1.17"
+vr_join_ip = "192.168.1.100"
+third_act_ready_timeout_seconds = 10.0
 
 [node name="MenuXR" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.168, 1.597, 2)

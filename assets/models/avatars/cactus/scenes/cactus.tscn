@@ -1,10 +1,26 @@
-[gd_scene load_steps=11 format=3 uid="uid://cqg0mokvtw6i1"]
+[gd_scene load_steps=17 format=3 uid="uid://cqg0mokvtw6i1"]
 
 [ext_resource type="PackedScene" uid="uid://c4vvp0k58gkgh" path="res://assets/models/avatars/cactus/model/Cactus_Model.glb" id="1_hhyr7"]
 [ext_resource type="Animation" uid="uid://bw70k7psgnyb6" path="res://assets/models/avatars/cactus/animations/290426_take001_cactus.res" id="2_ti5ej"]
 [ext_resource type="Script" uid="uid://bjycoid5f2oro" path="res://scripts/avatars/cactus/cactus_sequence_controller.gd" id="2_ujc0e"]
+[ext_resource type="Texture2D" uid="uid://cs022gc2tjj07" path="res://assets/models/avatars/cactus/model/Cactus_Model_green_eye.png" id="3_jrod0"]
 [ext_resource type="Animation" uid="uid://3ul3ryj7gm5r" path="res://assets/models/avatars/cactus/animations/Cactus_EyeBlinkAnimation.res" id="3_mp4gn"]
+[ext_resource type="Texture2D" uid="uid://h56wwq48gewx" path="res://assets/models/avatars/cactus/model/Cactus_Model_cactus_texture_diffuse.png" id="4_7gobx"]
 [ext_resource type="AudioStream" uid="uid://bwts0hdfoof7o" path="res://assets/audio/hard_ambience3_MOD.mp3" id="5_p6d8k"]
+[ext_resource type="Material" uid="uid://btdaa30cjgrh3" path="res://assets/models/avatars/cactus/model/spikes.tres" id="5_tmgwd"]
+[ext_resource type="Material" uid="uid://b7mkg6uvtwgw8" path="res://assets/models/avatars/cactus/model/cactuspads.tres" id="6_v064n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mh6rb"]
+albedo_texture = ExtResource("3_jrod0")
+emission_enabled = true
+emission_energy_multiplier = 0.2
+emission_texture = ExtResource("3_jrod0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rob4p"]
+albedo_texture = ExtResource("4_7gobx")
+emission_enabled = true
+emission_energy_multiplier = 0.2
+emission_texture = ExtResource("4_7gobx")
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c6b2u"]
 _data = {
@@ -636,6 +652,89 @@ bones/927/position = Vector3(-0.7305205, 1.3957002, -0.13188006)
 bones/927/rotation = Quaternion(-0.38867554, 0.6016004, 0.5922142, 0.3691758)
 bones/928/rotation = Quaternion(3.552714e-15, 0.7071068, 0.7071068, -2.3093716e-14)
 
+[node name="Cactus_Eyes" parent="Cactus_Armature/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_mh6rb")
+
+[node name="Cactus_Mesh" parent="Cactus_Armature/Skeleton3D" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_rob4p")
+
+[node name="CactusPad_Upperleg-R" parent="Cactus_Armature/Skeleton3D" index="2"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="CactusPads_Chest" parent="Cactus_Armature/Skeleton3D" index="3"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="CactusPads_Head" parent="Cactus_Armature/Skeleton3D" index="4"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="CactusPads_Spine2" parent="Cactus_Armature/Skeleton3D" index="5"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="CactusPads_Spine4" parent="Cactus_Armature/Skeleton3D" index="6"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="CactusPads_Upperarm_L" parent="Cactus_Armature/Skeleton3D" index="7"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="CactusPads_Upperarm_R" parent="Cactus_Armature/Skeleton3D" index="8"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="CactusPads_Upperleg_L" parent="Cactus_Armature/Skeleton3D" index="9"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+surface_material_override/1 = ExtResource("6_v064n")
+
+[node name="Spike_Chest" parent="Cactus_Armature/Skeleton3D" index="10"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Forearm_L" parent="Cactus_Armature/Skeleton3D" index="11"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Forearm_R" parent="Cactus_Armature/Skeleton3D" index="12"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Head" parent="Cactus_Armature/Skeleton3D" index="13"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Lowerleg_L" parent="Cactus_Armature/Skeleton3D" index="14"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Lowerleg_R" parent="Cactus_Armature/Skeleton3D" index="15"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Pelvis_L" parent="Cactus_Armature/Skeleton3D" index="16"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Pelvis_R" parent="Cactus_Armature/Skeleton3D" index="17"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Shoulder_L" parent="Cactus_Armature/Skeleton3D" index="18"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Shoulder_R" parent="Cactus_Armature/Skeleton3D" index="19"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_Spine02" parent="Cactus_Armature/Skeleton3D" index="20"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_UpperArm_L" parent="Cactus_Armature/Skeleton3D" index="21"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_UpperArm_R" parent="Cactus_Armature/Skeleton3D" index="22"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_UpperLeg_L" parent="Cactus_Armature/Skeleton3D" index="23"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
+[node name="Spikes_UpperLeg_R" parent="Cactus_Armature/Skeleton3D" index="24"]
+surface_material_override/0 = ExtResource("5_tmgwd")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1"]
 libraries = {
 &"animation": SubResource("AnimationLibrary_c6b2u")
@@ -648,3 +747,17 @@ parameters/Blend2/blend_amount = 0.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." index="3"]
 stream = ExtResource("5_p6d8k")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001987934, 0.91949034, 0.5127912)
+light_energy = 0.03
+light_indirect_energy = 0.5
+light_specular = 0.2
+omni_range = 1.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0096178055, 0.9186814, -0.73310256)
+light_color = Color(1, 0.9882353, 0.75686276, 1)
+light_energy = 0.08
+light_specular = 0.2
+omni_range = 0.7

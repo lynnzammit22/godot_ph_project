@@ -1,0 +1,15 @@
+[gd_resource type="Environment" load_steps=4 format=3 uid="uid://bnobf5ig02cpa"]
+
+[ext_resource type="Texture2D" uid="uid://bpbl8sja06q8y" path="res://assets/textures/Skybox/MAX2_Panorama_8K_Golden20_Linear.exr" id="1_wvob8"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_6w12q"]
+panorama = ExtResource("1_wvob8")
+
+[sub_resource type="Sky" id="Sky_waa0s"]
+sky_material = SubResource("PanoramaSkyMaterial_6w12q")
+
+[resource]
+background_mode = 2
+background_color = Color(1, 0, 0, 1)
+sky = SubResource("Sky_waa0s")
+sky_rotation = Vector3(0, 3.1415927, 0)

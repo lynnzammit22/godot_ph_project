@@ -1,8 +1,11 @@
 extends Node3D
 
-@export var delay: float = 72.0
-@export var fade_time: float = 24.0
+@export var delay: float = 380.0
+@export var fade_time: float = 20.0
 @export_range(0.0, 1.0, 0.01) var target_opacity: float = 1.0
+
+@export var fade_out_start_time: float = 700.0  # Kept for reference or linear timeline usage
+@export var fade_out_duration: float = 12.0    # How long the fade-out transition lasts
 
 # Leave empty to fade everything under this Room node.
 # Or drag TempleRoom here if you only want to fade TempleRoom.
@@ -17,9 +20,11 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_cache_room_materials()
 	_apply_opacity(0.0)
+	print("FADE MATERIAL COUNT: ", fade_materials.size())
 
 
 func start_fade(offset_seconds: float = 0.0) -> void:
+	visible = true
 	fade_run_id += 1
 	var this_run_id: int = fade_run_id
 
@@ -52,6 +57,16 @@ func start_fade(offset_seconds: float = 0.0) -> void:
 		_apply_opacity(target_opacity)
 
 
+func start_fade_out(_show_offset: float = 0.0) -> void:
+	fade_run_id += 1
+
+	if fade_tween != null and fade_tween.is_valid():
+		fade_tween.kill()
+
+	# Triggers an immediate fade-out over fade_out_duration seconds
+	_tween_opacity(target_opacity, 0.0, fade_out_duration)
+
+
 func reset_fade() -> void:
 	fade_run_id += 1
 
@@ -65,7 +80,6 @@ func _cache_room_materials() -> void:
 	fade_materials.clear()
 
 	var fade_root: Node = self
-
 	if fade_root_path != NodePath():
 		var chosen_root := get_node_or_null(fade_root_path)
 		if chosen_root:
@@ -75,33 +89,40 @@ func _cache_room_materials() -> void:
 	_find_all_meshes(fade_root, meshes)
 
 	for mesh_instance: MeshInstance3D in meshes:
-		if mesh_instance == null:
+		if mesh_instance == null or mesh_instance.mesh == null:
 			continue
 
-		if mesh_instance.mesh == null:
-			continue
+		# 1. Handle Node-Level Material Override
+		if mesh_instance.material_override != null:
+			var mat := mesh_instance.material_override.duplicate() as Material
+			_setup_transparent_material(mat)
+			mesh_instance.material_override = mat
+			if not fade_materials.has(mat):
+				fade_materials.append(mat)
 
+		# 2. Handle Mesh Surface Materials
 		var surface_count: int = mesh_instance.mesh.get_surface_count()
-
 		for i: int in range(surface_count):
-			var original_material: Material = mesh_instance.get_active_material(i)
-
-			if original_material == null:
+			var active_mat: Material = mesh_instance.get_active_material(i)
+			if active_mat == null:
 				continue
 
-			var fade_material: Material = original_material.duplicate(true) as Material
+			# Create a unique instance to decouple it from the instantiated scene
+			var mat := active_mat.duplicate() as Material
+			_setup_transparent_material(mat)
 
-			if fade_material is BaseMaterial3D:
-				var base_mat := fade_material as BaseMaterial3D
-				base_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-				base_mat.blend_mode = BaseMaterial3D.BLEND_MODE_MIX
-				base_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+			# Force assign to surface override slot
+			mesh_instance.set_surface_override_material(i, mat)
 
-			mesh_instance.set_surface_override_material(i, fade_material)
-			fade_materials.append(fade_material)
+			if not fade_materials.has(mat):
+				fade_materials.append(mat)
 
-	print("RoomFade: cached meshes: ", meshes.size())
-	print("RoomFade: cached fade materials: ", fade_materials.size())
+
+func _setup_transparent_material(mat: Material) -> void:
+	if mat is BaseMaterial3D:
+		var base_mat := mat as BaseMaterial3D
+		base_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_HASH
+		base_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
 
 
 func _find_all_meshes(current_node: Node, mesh_list: Array[MeshInstance3D]) -> void:
@@ -128,11 +149,19 @@ func _apply_opacity(value: float) -> void:
 			continue
 
 		if mat is ShaderMaterial:
-			var shader_mat := mat as ShaderMaterial
-			shader_mat.set_shader_parameter("opacity", value)
+			(mat as ShaderMaterial).set_shader_parameter("opacity", value)
 
 		elif mat is BaseMaterial3D:
 			var base_mat := mat as BaseMaterial3D
-			var color := base_mat.albedo_color
-			color.a = value
-			base_mat.albedo_color = color
+			var c := base_mat.albedo_color
+			c.a = value
+			base_mat.albedo_color = c
+
+	# Force-hide geometry if opacity is effectively 0
+	var target_node: Node3D = self
+	if fade_root_path != NodePath():
+		var chosen := get_node_or_null(fade_root_path)
+		if chosen is Node3D:
+			target_node = chosen
+
+	target_node.visible = (value > 0.001)

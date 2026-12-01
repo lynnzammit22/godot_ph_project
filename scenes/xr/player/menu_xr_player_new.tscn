@@ -1,7 +1,6 @@
-[gd_scene load_steps=28 format=3 uid="uid://dl5luc6m8r2an"]
+[gd_scene load_steps=37 format=3 uid="uid://dl5luc6m8r2an"]
 
 [ext_resource type="PackedScene" uid="uid://cjcehqrfoxav3" path="res://addons/hand_pose_detector/hands/LeftHandHumanoid.gltf" id="1_mhk7n"]
-[ext_resource type="Script" uid="uid://bjvyr5qnd8soi" path="res://scripts/xr/hands/left_hand_tracking.gd" id="1_qiumx"]
 [ext_resource type="PackedScene" uid="uid://df5hynbooj1uj" path="res://addons/hand_pose_detector/hand_pose_detector.tscn" id="2_nldro"]
 [ext_resource type="Script" uid="uid://bsouqfb0oqmfm" path="res://addons/hand_pose_detector/hand_pose.gd" id="3_plfac"]
 [ext_resource type="Script" uid="uid://cx0blolh3j0yn" path="res://addons/hand_pose_detector/hand_pose_set.gd" id="4_qiumx"]
@@ -18,6 +17,10 @@
 [ext_resource type="PackedScene" uid="uid://dbnt4c10vola0" path="res://scenes/xr/player/xr_tools_player_body.tscn" id="15_6b40k"]
 [ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="15_jrmtv"]
 [ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="17_5g1gr"]
+[ext_resource type="Shader" uid="uid://ck61tnornfomi" path="res://assets/materials/effects/noisyshader.gdshader" id="19_cifml"]
+[ext_resource type="Script" uid="uid://la7t5hwaesh8" path="res://scripts/xr/effects/glitch_overlay.gd" id="20_da52w"]
+[ext_resource type="AudioStream" uid="uid://c3c25evbkt82f" path="res://assets/audio/glitch_sound.mp3" id="21_3so0q"]
+[ext_resource type="Shader" uid="uid://dqotio16l3yo5" path="res://assets/shaders/effects/glitch.gdshader" id="22_d4c6q"]
 
 [sub_resource type="Resource" id="Resource_dfd7l"]
 script = ExtResource("4_qiumx")
@@ -66,14 +69,44 @@ size = Vector3(0.1, 0.1, 0.1)
 [sub_resource type="BoxMesh" id="BoxMesh_fh80w"]
 size = Vector3(0.1, 0.1, 0.1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_da52w"]
+render_priority = 0
+shader = ExtResource("19_cifml")
+shader_parameter/sky_color = Color(0.01, 0.02, 0.08, 1)
+shader_parameter/opacity = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_3so0q"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3so0q"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("22_d4c6q")
+shader_parameter/glitch_intensity = 0.0
+shader_parameter/shake_power = 0.015
+shader_parameter/shake_rate = 0.25
+shader_parameter/shake_speed = 7.0
+shader_parameter/shake_block_size = 220.0
+shader_parameter/shake_color_rate = 0.01
+
+[sub_resource type="QuadMesh" id="QuadMesh_omakw"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_d4c6q"]
+size = Vector2(4, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vrpf4"]
+transparency = 1
+cull_mode = 2
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
 [node name="menu_xr_playerNEW" type="XROrigin3D"]
 current = true
 
 [node name="left hand tracking" type="XRNode3D" parent="."]
 tracker = &"/user/hand_tracker/left"
 show_when_tracked = true
-script = ExtResource("1_qiumx")
-left_hand_offset_X = -0.25
 
 [node name="LeftHandHumanoid3" parent="left hand tracking" instance=ExtResource("1_mhk7n")]
 
@@ -104,7 +137,7 @@ controller_action_map = SubResource("Resource_sbhav")
 hand_tracker_name = "/user/hand_tracker/right"
 
 [node name="left hand" type="XRController3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.059820652, 0.10678166, -0.24385202)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.107, -0.244)
 tracker = &"left_hand"
 show_when_tracked = true
 
@@ -113,9 +146,9 @@ visible = false
 mesh = SubResource("BoxMesh_y263g")
 
 [node name="FunctionPickup" parent="left hand" instance=ExtResource("11_2lh1b")]
+enabled = false
 action_button_action = "grip"
 grab_distance = 0.5
-ranged_enable = false
 
 [node name="FunctionTeleport" parent="left hand" instance=ExtResource("12_iqk7v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
@@ -173,6 +206,30 @@ outline_size = 0
 vertical_alignment = 2
 
 [node name="XRCamera3D" type="XRCamera3D" parent="."]
+
+[node name="PassthroughMask" type="MeshInstance3D" parent="XRCamera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+visible = false
+material_override = SubResource("ShaderMaterial_da52w")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_3so0q")
+
+[node name="GlitchQuad" type="MeshInstance3D" parent="XRCamera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+visible = false
+material_override = SubResource("ShaderMaterial_3so0q")
+extra_cull_margin = 100.0
+mesh = SubResource("QuadMesh_omakw")
+script = ExtResource("20_da52w")
+
+[node name="GlitchSound" type="AudioStreamPlayer" parent="XRCamera3D/GlitchQuad"]
+stream = ExtResource("21_3so0q")
+
+[node name="XRFadeQuad" type="MeshInstance3D" parent="XRCamera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+visible = false
+mesh = SubResource("QuadMesh_d4c6q")
+surface_material_override/0 = SubResource("StandardMaterial3D_vrpf4")
 
 [editable path="left hand tracking/LeftHandHumanoid3"]
 [editable path="right hand tracking/RightHandHumanoid3"]

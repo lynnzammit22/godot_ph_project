@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://disa0ybe22u03"]
+
+[ext_resource type="PackedScene" uid="uid://di0pllcsmb45" path="res://assets/models/environment/temple/TempleRoom.glb" id="1_nxq8r"]
+[ext_resource type="Material" uid="uid://dn1mwnntprhqn" path="res://assets/materials/effects/room_fade.gdshader.tres" id="2_8dfbq"]
+
+[node name="TempleRoom" instance=ExtResource("1_nxq8r")]
+
+[node name="Altar" parent="Performance_Temple_Room" index="0"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="CurvedWall1" parent="Performance_Temple_Room" index="1"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="CurvedWall2" parent="Performance_Temple_Room" index="2"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="CurvedWall3" parent="Performance_Temple_Room" index="3"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="CurvedWall4" parent="Performance_Temple_Room" index="4"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Door1" parent="Performance_Temple_Room" index="5"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Door2" parent="Performance_Temple_Room" index="6"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="DoorFrame1" parent="Performance_Temple_Room" index="7"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="DoorFrame2" parent="Performance_Temple_Room" index="8"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Floor1" parent="Performance_Temple_Room" index="9"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Floor2" parent="Performance_Temple_Room" index="10"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Floor3" parent="Performance_Temple_Room" index="11"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Floor4" parent="Performance_Temple_Room" index="12"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Floor5" parent="Performance_Temple_Room" index="13"]
+surface_material_override/0 = ExtResource("2_8dfbq")
+
+[node name="Floor6" parent="Performance_Temple_Room" index="14"]
+surface_material_override/0 = ExtResource("2_8dfbq")

@@ -7,12 +7,12 @@ extends AudioStreamPlayer
 @export var bird_overhead_sound: AudioStream
 @export var cactus_ambience: AudioStream
 @export var migrant_bird_song: AudioStream
+@export var orb_handoff_audio: AudioStream
 
 @onready var music_player: AudioStreamPlayer = self
 @onready var voice_player: AudioStreamPlayer = get_node_or_null("VoicePlayer")
 @onready var sfx_player: AudioStreamPlayer = get_node_or_null("SFXPlayer")
 @onready var ambience_player: AudioStreamPlayer = get_node_or_null("AmbiencePlayer")
-
 
 func _ready() -> void:
 	music_player = self
@@ -24,8 +24,60 @@ func _ready() -> void:
 	# this keeps it usable as the intro cue.
 	if intro_music == null and stream != null:
 		intro_music = stream
+	
+	# Warm up important first-use audio streams.
+	await _prime_announcement_audio()
+	await _prime_crafting_audio()
 
+func _prime_crafting_audio() -> void:
+	if music_player == null:
+		return
 
+	if crafting_and_spirit_song_music == null:
+		return
+
+	var original_volume_db: float = music_player.volume_db
+
+	music_player.volume_db = -80.0
+	music_player.stream = crafting_and_spirit_song_music
+	music_player.play(0.0)
+
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	music_player.stop()
+	music_player.volume_db = original_volume_db
+
+	print(
+		"PerformanceAudio: crafting/spirit audio primed."
+	)
+	
+func _prime_announcement_audio() -> void:
+	if voice_player == null:
+		return
+
+	if announcement_audio == null:
+		return
+
+	var original_volume_db := voice_player.volume_db
+
+	# Make the warm-up inaudible.
+	voice_player.volume_db = -80.0
+	voice_player.stream = announcement_audio
+	voice_player.play(0.0)
+
+	# Give Android / the audio decoder a couple of frames
+	# to initialise the stream.
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	voice_player.stop()
+
+	# Restore normal volume.
+	voice_player.volume_db = original_volume_db
+
+	print("PerformanceAudio: announcement audio primed.")
+	
 func play_audio_cue(cue_name: String, offset_seconds: float = 0.0) -> void:
 	match cue_name:
 		"intro":
@@ -40,6 +92,9 @@ func play_audio_cue(cue_name: String, offset_seconds: float = 0.0) -> void:
 		"solar_wheel_poem":
 			_play_on_player(voice_player, solar_wheel_poem, cue_name, offset_seconds)
 
+		"orb_handoff":
+			_play_on_player(sfx_player, orb_handoff_audio, cue_name, offset_seconds)
+			
 		"bird_overhead":
 			_play_on_player(sfx_player, bird_overhead_sound, cue_name, offset_seconds)
 

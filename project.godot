@@ -10,15 +10,23 @@ config_version=5
 
 [application]
 
-config/name="Performance_Sync_v3_MSI17"
-run/main_scene="uid://vmu1ob6v71o6"
+config/name="Ghadni_Hajja_MultiMode"
+run/main_scene="uid://dua3ue235sjh3"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+run/flush_stdout_on_print=true
+boot_splash/bg_color=Color(0.019607844, 0.03137255, 0.050980393, 1)
+boot_splash/image="uid://dwwxh4f4p6jm"
 config/icon="res://icon.svg"
 
 [autoload]
 
 XRToolsUserSettings="*res://addons/godot-xr-tools/user_settings/user_settings.gd"
 XRToolsRumbleManager="*res://addons/godot-xr-tools/rumble/rumble_manager.gd"
+
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/max_log_files=10
 
 [dotnet]
 
@@ -50,6 +58,8 @@ common/enable_object_picking=false
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.019607844, 0.03137255, 0.050980393, 1)
+viewport/transparent_background=true
 
 [xr]
 
@@ -57,3 +67,4 @@ openxr/enabled=true
 openxr/extensions/hand_tracking=true
 shaders/enabled=true
 openxr/extensions/htc/passthrough=true
+openxr/extensions/meta/passthrough=true

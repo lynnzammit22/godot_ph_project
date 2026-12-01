@@ -58,6 +58,7 @@ func _ready() -> void:
 	XRServer.tracker_updated.connect(_on_tracker_changed)
 	XRServer.tracker_removed.connect(_on_tracker_changed)
 
+	hand_tracker = XRServer.get_tracker(hand_tracker_name)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://bytlyej0qrauu"]
+
+[ext_resource type="Script" uid="uid://bpc0xwqy1k4vf" path="res://scripts/main/archive_video_panel.gd" id="1_0pb2e"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jrfm8"]
+viewport_path = NodePath("VideoViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0pb2e"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_jrfm8")
+albedo_texture_force_srgb = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_c1ym3"]
+size = Vector2(2.6, 1.46)
+
+[node name="ArchiveVideoPanel" type="Node3D"]
+script = ExtResource("1_0pb2e")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_0pb2e")
+mesh = SubResource("QuadMesh_c1ym3")
+
+[node name="VideoViewport" type="SubViewport" parent="."]
+size = Vector2i(960, 540)
+
+[node name="VideoPlayer" type="VideoStreamPlayer" parent="VideoViewport"]
+offset_right = 40.0
+offset_bottom = 40.0
+loop = true

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dua3ue235sjh3"]
+
+[ext_resource type="Texture2D" uid="uid://dwwxh4f4p6jm" path="res://assets/textures/ghadni_hajja_loadscreen.png" id="1_d220f"]
+[ext_resource type="Script" uid="uid://cqtv60s3ecjjm" path="res://scripts/main/xr_loader.gd" id="1_luaa2"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_luaa2"]
+size = Vector2(2, 1.125)
+center_offset = Vector3(0, 0, -2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkya1"]
+shading_mode = 0
+albedo_texture = ExtResource("1_d220f")
+
+[node name="XRLoader" type="Node3D"]
+script = ExtResource("1_luaa2")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+
+[node name="LoadingImage" type="MeshInstance3D" parent="XROrigin3D"]
+mesh = SubResource("QuadMesh_luaa2")
+skeleton = NodePath("../XRCamera3D")
+surface_material_override/0 = SubResource("StandardMaterial3D_wkya1")

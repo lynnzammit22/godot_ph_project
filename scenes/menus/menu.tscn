@@ -112,6 +112,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_4hy44")
 text = "Start Experience"
 
 [node name="JoinButton" type="Button" parent="MainMenu/MarginContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ytr4m")
 text = "Join"
@@ -122,6 +123,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ecwwl")
 text = "Stop Experience"
 
 [node name="ExitButton" type="Button" parent="MainMenu/MarginContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_ecwwl")
 text = "Exit Experience"

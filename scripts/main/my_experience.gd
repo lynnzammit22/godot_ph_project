@@ -25,6 +25,14 @@ var is_experience_running := false
 @export var cactus_character_duration_seconds: float = 231.0
 @export var cactus_character_fade_out_seconds: float = 1.0
 
+# How long the participant has to grab the orb before
+# the cactus automatically continues.
+@export var cactus_orb_timeout_seconds: float = 25.0
+
+# Used only if no tracked/visible hand is available.
+@export var cactus_fallback_distance: float = 0.7
+@export var cactus_fallback_vertical_offset: float = -0.25
+
 
 # --- INTERNALS ---
 var t := 0.0
@@ -42,8 +50,11 @@ var hand_to_follow: Node3D = null
 var palm_offset_height: Vector3 = Vector3(0, 0.05, 0)
 
 var cactus_character_run_id: int = 0
+var cactus_sequence_started: bool = false
+var cactus_fallback_run_id: int = 0
 
-
+var cactus_fallback_hands: Array[Node3D] = []
+var cactus_fallback_orb: Node = null
 # --- LYRIC SYSTEM ---
 var lyrics = [
 	{ "time": 0.0, "text": "Mystery shapes me," },
@@ -84,6 +95,7 @@ func _cache_references() -> void:
 	spawn_parent = get_node_or_null(spawn_parent_path)
 	performance_timeline = get_node_or_null(performance_timeline_path)
 
+	
 	if lyric_label == null:
 		push_warning("Lyric Label Path is not assigned or Label3D was not found.")
 
@@ -108,6 +120,14 @@ func start_experience(offset_seconds: float) -> void:
 	t = max(offset_seconds, 0.0)
 	current_lyric_index = 0
 	state_7_requested = false
+
+	cactus_sequence_started = false
+
+	# Invalidates any old fallback timer.
+	cactus_fallback_run_id += 1
+
+	cactus_fallback_hands.clear()
+
 	is_experience_running = true
 
 	_clear_lyrics()
@@ -127,6 +147,11 @@ func stop_experience() -> void:
 	t = 0.0
 	current_lyric_index = 0
 	state_7_requested = false
+	
+	cactus_sequence_started = false
+	cactus_fallback_run_id += 1
+
+	cactus_fallback_hands.clear()
 
 	cactus_character_run_id += 1
 
@@ -254,9 +279,208 @@ func _update_growing_character_position() -> void:
 		if child is Node3D:
 			child.position = Vector3.ZERO
 
+func start_cactus_fallback_timer(
+	hands: Array[Node3D] = [],
+	orb: Node = null
+) -> void:
+	if cactus_sequence_started:
+		return
+
+	cactus_fallback_hands.clear()
+	cactus_fallback_orb = orb
+
+	for hand in hands:
+		if is_instance_valid(hand):
+			cactus_fallback_hands.append(hand)
+
+	cactus_fallback_run_id += 1
+	var this_fallback_id := cactus_fallback_run_id
+
+	print(
+		"ExperienceController: cactus fallback timer started. Timeout = ",
+		cactus_orb_timeout_seconds,
+		" seconds. Hand candidates = ",
+		cactus_fallback_hands.size()
+	)
+
+	_wait_for_cactus_fallback(
+		cactus_orb_timeout_seconds,
+		this_fallback_id
+	)
+
+func cancel_cactus_fallback_timer() -> void:
+	if cactus_sequence_started:
+		return
+
+	cactus_fallback_run_id += 1
+
+	print(
+		"ExperienceController: cactus fallback timer cancelled - orb was grabbed."
+	)
+
+func _wait_for_cactus_fallback(
+	delay_seconds: float,
+	this_fallback_id: int
+) -> void:
+	await get_tree().create_timer(delay_seconds).timeout
+
+	# Another timer or normal cactus spawn superseded this one.
+	if this_fallback_id != cactus_fallback_run_id:
+		return
+
+	if not is_experience_running:
+		return
+
+	# Participant already grabbed the orb normally.
+	if cactus_sequence_started:
+		return
+
+	print(
+		"CACTUS FALLBACK: orb was not grabbed within ",
+		delay_seconds,
+		" seconds."
+	)
+
+	_auto_start_cactus_fallback()
+	
+func _auto_start_cactus_fallback() -> void:
+	if cactus_sequence_started:
+		return
+	
+	# Automatically remove the missed orb.
+	if is_instance_valid(cactus_fallback_orb):
+		if cactus_fallback_orb.has_method("shrink_for_fallback"):
+			cactus_fallback_orb.call("shrink_for_fallback")
+
+	var available_hand := _get_available_fallback_hand()
+
+	# Best fallback:
+	# If we still have a visible tracked hand, use it exactly like
+	# the normal interaction does.
+	if available_hand:
+		print(
+			"CACTUS FALLBACK: tracked hand available - spawning on hand."
+		)
+
+		spawn_new_character(
+			available_hand.global_position,
+			available_hand
+		)
+
+		return
+
+	# No usable hand, so place the cactus in front of the viewer.
+	var xr_camera := _get_local_xr_camera()
+
+	if xr_camera == null:
+		push_warning(
+			"CACTUS FALLBACK: no hand or XR camera found."
+		)
+
+		spawn_new_character(global_position, null)
+		return
+
+	var forward := -xr_camera.global_transform.basis.z
+	forward.y = 0.0
+
+	if forward.length_squared() < 0.001:
+		forward = Vector3.FORWARD
+	else:
+		forward = forward.normalized()
+
+	var fallback_position := (
+		xr_camera.global_position
+		+ forward * cactus_fallback_distance
+		+ Vector3.UP * cactus_fallback_vertical_offset
+	)
+
+	print(
+		"CACTUS FALLBACK: no tracked hand available - ",
+		"spawning in front of viewer."
+	)
+
+	spawn_new_character(
+		fallback_position,
+		null
+	)
+
+
+func _get_available_fallback_hand() -> Node3D:
+	var xr_camera := _get_local_xr_camera()
+
+	for hand in cactus_fallback_hands:
+		if not _is_fallback_hand_available(hand):
+			continue
+
+		var lname := hand.name.to_lower()
+
+		# This is the actual tracked right-hand root in your XR rig.
+		if lname == "right hand tracking":
+			if xr_camera:
+				var distance := xr_camera.global_position.distance_to(
+					hand.global_position
+				)
+
+				print(
+					"CACTUS FALLBACK: found right tracked hand: ",
+					hand.get_path(),
+					" | distance from camera = ",
+					distance
+				)
+
+				# Sanity check so we don't use a bogus distant node.
+				if distance <= 2.0:
+					return hand
+
+			else:
+				return hand
+
+	return null
+
+
+func _is_fallback_hand_available(hand: Node3D) -> bool:
+	if not is_instance_valid(hand):
+		return false
+
+	if not hand.is_inside_tree():
+		return false
+
+	# Your tracked hand objects should disappear when tracking is lost.
+	if not hand.is_visible_in_tree():
+		return false
+
+	return true
+
+
+func _get_local_xr_camera() -> XRCamera3D:
+	# ExperienceController is currently a child of Game.
+	var game_node := get_parent()
+
+	# Reuse the runtime-camera lookup we already fixed in game.gd.
+	if game_node and game_node.has_method("get_local_xr_camera"):
+		var camera := game_node.call(
+			"get_local_xr_camera"
+		) as XRCamera3D
+
+		if camera:
+			return camera
+
+	# Extra fallback.
+	var current_camera := get_viewport().get_camera_3d()
+
+	if current_camera is XRCamera3D:
+		return current_camera as XRCamera3D
+
+	return null
 
 # --- THE ISOLATED ROOT SPAWNER ---
 func spawn_new_character(_spawn_position: Vector3, verified_hand: Node3D) -> void:
+	if cactus_sequence_started:
+		print(
+			"ExperienceController: cactus spawn ignored - sequence already started."
+		)
+		return
+
 	if new_character_scene == null:
 		push_warning("New Character Scene is not assigned on ExperienceController.")
 		return
@@ -288,10 +512,33 @@ func spawn_new_character(_spawn_position: Vector3, verified_hand: Node3D) -> voi
 
 	parent.add_child(current_growing_character)
 
+	# The cactus now exists successfully.
+	# Prevent the normal interaction or fallback from spawning another one.
+	cactus_sequence_started = true
+
+	# Cancel any pending fallback timer.
+	cactus_fallback_run_id += 1
+
 	if is_instance_valid(hand_to_follow):
 		current_growing_character.global_position = hand_to_follow.global_position + palm_offset_height
 	else:
 		current_growing_character.global_position = _spawn_position
+		
+	
+	print(
+		"CACTUS DEBUG: cactus position = ",
+		current_growing_character.global_position
+	)
+
+	if is_instance_valid(hand_to_follow):
+		print(
+			"CACTUS DEBUG: following hand = ",
+			hand_to_follow.get_path()
+		)
+		print(
+			"CACTUS DEBUG: hand position = ",
+			hand_to_follow.global_position
+		)
 
 	current_growing_character.scale = Vector3.ZERO
 
@@ -328,22 +575,95 @@ func _start_cactus_character_sequence() -> void:
 	_finish_cactus_character_after_delay(cactus_character_duration_seconds, this_run_id)
 
 
-func _finish_cactus_character_after_delay(delay_seconds: float, this_run_id: int) -> void:
+func _finish_cactus_character_after_delay(
+	delay_seconds: float,
+	this_run_id: int
+) -> void:
 	await get_tree().create_timer(delay_seconds).timeout
 
 	if this_run_id != cactus_character_run_id:
 		return
 
-	print("ExperienceController: cactus character sequence finished.")
+	print(
+		"ExperienceController: cactus sequence complete. ",
+		"Waiting for other headsets."
+	)
 
-	await _fade_out_and_remove_current_growing_character()
+	if current_growing_character \
+	and current_growing_character.has_method("start_waiting_loop"):
+		current_growing_character.call("start_waiting_loop")
+		
+	var main_node := get_tree().current_scene
 
-	if performance_timeline and performance_timeline.has_method("continue_after_cactus_dance"):
-		performance_timeline.continue_after_cactus_dance()
+	if main_node \
+	and main_node.has_method("report_local_cactus_ready"):
+		main_node.call("report_local_cactus_ready")
 	else:
-		push_warning("ExperienceController: PerformanceTimeline missing continue_after_cactus_dance().")
+		push_warning(
+			"ExperienceController: could not report cactus readiness."
+		)
 
 
+func on_synced_third_act_start(offset_seconds: float = 0.0) -> void:
+	print("ExperienceController: synced third act starting.")
+
+	# Stop cactus sequence logic
+	# if current_growing_character and current_growing_character.has_method("stop_sequence"):
+	# 	current_growing_character.call("stop_sequence")
+
+	# CLEAN UP CACTUS
+	_fade_out_and_remove_current_growing_character()
+
+	#  FADE IN / SHOW TOWER CRANES
+	_activate_tower_cranes()
+
+	# RESUME PERFORMANCE TIMELINE
+	if is_instance_valid(performance_timeline) and performance_timeline.has_method("continue_after_cactus_dance"):
+		print("ExperienceController: continuing performance timeline for third act.")
+		performance_timeline.call(
+			"continue_after_cactus_dance",
+			offset_seconds
+		)
+	else:
+		var timeline := get_node_or_null(performance_timeline_path)
+		if is_instance_valid(timeline) and timeline.has_method("continue_after_cactus_dance"):
+			timeline.call(
+				"continue_after_cactus_dance",
+				offset_seconds
+			)
+
+func _find_room_node() -> Node:
+	var scene_root := get_tree().current_scene
+	if scene_root:
+		var room := scene_root.find_child("Room", true, false)
+		if room:
+			return room
+
+	return get_node_or_null("../Room")
+
+
+func _activate_tower_cranes() -> void:
+	# Finds TowerCrane and TowerCrane2 wherever they are in the scene
+	var root := get_tree().current_scene
+
+	var cranes := [
+		root.find_child("TowerCrane", true, false),
+		root.find_child("TowerCrane2", true, false)
+	]
+
+	for crane in cranes:
+		if is_instance_valid(crane):
+			print("ExperienceController: activating crane -> ", crane.name)
+			
+			# If the crane node has a fade or show method, call it
+			if crane.has_method("fade_in"):
+				crane.call("fade_in")
+			elif crane.has_method("start_fade_in"):
+				crane.call("start_fade_in")
+			else:
+				# Direct visibility toggle
+				crane.visible = true
+			
 func _fade_out_and_remove_current_growing_character() -> void:
 	if not is_instance_valid(current_growing_character):
 		return
@@ -362,7 +682,12 @@ func _fade_out_and_remove_current_growing_character() -> void:
 
 		await fade_tween.finished
 
+	# The cactus is now scale 0, so stopping its animation
+	# cannot expose the T-pose visually.
 	if is_instance_valid(character_to_remove):
+		if character_to_remove.has_method("stop_sequence"):
+			character_to_remove.call("stop_sequence")
+
 		character_to_remove.visible = false
 		character_to_remove.queue_free()
 
